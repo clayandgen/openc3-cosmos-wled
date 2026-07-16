@@ -1,0 +1,21 @@
+# LANGUAGE ruby
+# WLED plugin for OpenC3 COSMOS
+# Controls a WLED device over its JSON HTTP API (https://kno.wled.ge/interfaces/json-api/)
+
+VARIABLE wled_target_name WLED
+# IP address (or hostname) of the WLED device on your network
+VARIABLE wled_hostname 192.168.1.5
+# HTTP port WLED listens on (default 80)
+VARIABLE wled_port 80
+
+TARGET WLED <%= wled_target_name %>
+  CMD_DECOM_RETAIN_TIME 3d
+  TLM_DECOM_RETAIN_TIME 3d
+
+# hostname port protocol write_timeout read_timeout
+# Custom interface (subclass of http_client_interface) forces Content-Type: application/json
+INTERFACE <%= wled_target_name %>_INT wled_http_client_interface.rb <%= wled_hostname %> <%= wled_port %> http 5.0 5.0
+  MAP_TARGET <%= wled_target_name %>
+  # Poll device state and info on an interval so telemetry stays fresh
+  OPTION PERIODIC_CMD DONT_LOG 60.0 "<%= wled_target_name %> GET_STATE"
+  OPTION PERIODIC_CMD DONT_LOG 60.0 "<%= wled_target_name %> GET_INFO"

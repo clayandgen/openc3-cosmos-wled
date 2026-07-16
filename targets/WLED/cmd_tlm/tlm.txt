@@ -1,0 +1,66 @@
+# WLED telemetry - parsed from the JSON HTTP API responses.
+# STATE comes from GET /json/state, INFO comes from GET /json/info.
+# The JsonAccessor extracts each item using its KEY (a JsonPath expression).
+
+TELEMETRY WLED STATE BIG_ENDIAN "Current device state from /json/state"
+  ACCESSOR HttpAccessor JsonAccessor
+  ITEM HTTP_STATUS 0 0 DERIVED "HTTP response status code"
+  APPEND_ITEM POWER 8 BOOL "Master power on/off"
+    KEY $.on
+  APPEND_ITEM BRIGHTNESS 8 UINT "Master brightness"
+    KEY $.bri
+  APPEND_ITEM TRANSITION 16 UINT "Crossfade transition time (x100ms)"
+    KEY $.transition
+  APPEND_ITEM MAIN_SEG 8 UINT "Main segment id"
+    KEY $.mainseg
+  # Main (first) segment
+  APPEND_ITEM SEG_ON 8 BOOL "Main segment on/off"
+    KEY $.seg[0].on
+  APPEND_ITEM SEG_BRIGHTNESS 8 UINT "Main segment brightness"
+    KEY $.seg[0].bri
+  APPEND_ITEM RED 8 UINT "Primary color red"
+    KEY $.seg[0].col[0][0]
+  APPEND_ITEM GREEN 8 UINT "Primary color green"
+    KEY $.seg[0].col[0][1]
+  APPEND_ITEM BLUE 8 UINT "Primary color blue"
+    KEY $.seg[0].col[0][2]
+  APPEND_ITEM FX 16 UINT "Effect index"
+    KEY $.seg[0].fx
+  APPEND_ITEM SPEED 8 UINT "Effect speed"
+    KEY $.seg[0].sx
+  APPEND_ITEM INTENSITY 8 UINT "Effect intensity"
+    KEY $.seg[0].ix
+  APPEND_ITEM PALETTE 16 UINT "Palette index"
+    KEY $.seg[0].pal
+
+TELEMETRY WLED INFO BIG_ENDIAN "Device info from /json/info"
+  ACCESSOR HttpAccessor JsonAccessor
+  ITEM HTTP_STATUS 0 0 DERIVED "HTTP response status code"
+  APPEND_ITEM NAME 512 STRING "Device name"
+    KEY $.name
+  APPEND_ITEM VERSION 128 STRING "WLED firmware version"
+    KEY $.ver
+  APPEND_ITEM ARCH 128 STRING "MCU architecture"
+    KEY $.arch
+  APPEND_ITEM LED_COUNT 16 UINT "Number of LEDs"
+    KEY $.leds.count
+  APPEND_ITEM FPS 16 UINT "Current frames per second"
+    KEY $.leds.fps
+  APPEND_ITEM POWER_MW 32 UINT "Estimated current draw (mW)"
+    KEY $.leds.pwr
+  APPEND_ITEM MAX_POWER 32 UINT "Configured max power (mW)"
+    KEY $.leds.maxpwr
+  APPEND_ITEM FX_COUNT 16 UINT "Number of available effects"
+    KEY $.fxcount
+  APPEND_ITEM PAL_COUNT 16 UINT "Number of available palettes"
+    KEY $.palcount
+  APPEND_ITEM UDP_PORT 16 UINT "Realtime UDP port"
+    KEY $.udpport
+  APPEND_ITEM UPTIME 32 UINT "Uptime in seconds"
+    KEY $.uptime
+  APPEND_ITEM FREE_HEAP 32 UINT "Free heap (bytes)"
+    KEY $.freeheap
+  APPEND_ITEM RSSI 32 INT "WiFi signal strength (dBm)"
+    KEY $.wifi.rssi
+  APPEND_ITEM SIGNAL 8 UINT "WiFi signal quality (%)"
+    KEY $.wifi.signal

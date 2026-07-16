@@ -1,0 +1,7 @@
+LANGUAGE ruby
+
+# These HTTP routing parameters are constant for every command and are set by
+# the command definition, so hide them from Command Sender.
+IGNORE_PARAMETER HTTP_PATH
+IGNORE_PARAMETER HTTP_METHOD
+IGNORE_PARAMETER HTTP_PACKET

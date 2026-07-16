@@ -1,0 +1,351 @@
+# WLED commands - sent to the device via POST/GET on the JSON HTTP API.
+# All state changes POST to /json/state. See:
+#   https://kno.wled.ge/interfaces/json-api/
+#
+# The HttpAccessor maps the HTTP_* DERIVED parameters onto the HTTP request
+# (path, method, and the response telemetry packet name). The JsonAccessor
+# builds the request body from the TEMPLATE, overridden by the KEY parameters.
+# Content-Type: application/json is forced by wled_http_client_interface.rb.
+
+COMMAND WLED POWER BIG_ENDIAN "Turn the WLED device on or off"
+  ACCESSOR HttpAccessor JsonAccessor
+  TEMPLATE '{"on": true}'
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/json/state"
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "POST"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "STATE"
+  APPEND_PARAMETER STATE 8 UINT 0 1 1 "Power state"
+    KEY $.on
+    STATE OFF 0
+    STATE ON 1
+
+COMMAND WLED TOGGLE BIG_ENDIAN "Toggle the WLED device power"
+  ACCESSOR HttpAccessor JsonAccessor
+  TEMPLATE '{"on": "t"}'
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/json/state"
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "POST"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "STATE"
+
+COMMAND WLED BRIGHTNESS BIG_ENDIAN "Set the master brightness (0-255)"
+  ACCESSOR HttpAccessor JsonAccessor
+  TEMPLATE '{"bri": 128}'
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/json/state"
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "POST"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "STATE"
+  APPEND_PARAMETER BRIGHTNESS 8 UINT 0 255 128 "Master brightness"
+    KEY $.bri
+
+COMMAND WLED COLOR BIG_ENDIAN "Set the primary RGB color of the main segment"
+  ACCESSOR HttpAccessor JsonAccessor
+  TEMPLATE '{"seg": [{"id": 0, "col": [[255, 160, 0]]}]}'
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/json/state"
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "POST"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "STATE"
+  APPEND_PARAMETER RED   8 UINT 0 255 255 "Red"
+    KEY $.seg[0].col[0][0]
+  APPEND_PARAMETER GREEN 8 UINT 0 255 160 "Green"
+    KEY $.seg[0].col[0][1]
+  APPEND_PARAMETER BLUE  8 UINT 0 255 0   "Blue"
+    KEY $.seg[0].col[0][2]
+
+COMMAND WLED EFFECT BIG_ENDIAN "Set the effect, speed, and intensity of the main segment"
+  ACCESSOR HttpAccessor JsonAccessor
+  TEMPLATE '{"seg": [{"id": 0, "fx": 0, "sx": 128, "ix": 128}]}'
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/json/state"
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "POST"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "STATE"
+  APPEND_PARAMETER FX 16 UINT 0 255 0 "Effect"
+    KEY $.seg[0].fx
+    STATE "Solid" 0
+    STATE "Blink" 1
+    STATE "Breathe" 2
+    STATE "Wipe" 3
+    STATE "Wipe Random" 4
+    STATE "Random Colors" 5
+    STATE "Sweep" 6
+    STATE "Dynamic" 7
+    STATE "Colorloop" 8
+    STATE "Rainbow" 9
+    STATE "Scan" 10
+    STATE "Scan Dual" 11
+    STATE "Fade" 12
+    STATE "Theater" 13
+    STATE "Theater Rainbow" 14
+    STATE "Running" 15
+    STATE "Saw" 16
+    STATE "Twinkle" 17
+    STATE "Dissolve" 18
+    STATE "Dissolve Rnd" 19
+    STATE "Sparkle" 20
+    STATE "Sparkle Dark" 21
+    STATE "Sparkle+" 22
+    STATE "Strobe" 23
+    STATE "Strobe Rainbow" 24
+    STATE "Strobe Mega" 25
+    STATE "Blink Rainbow" 26
+    STATE "Android" 27
+    STATE "Chase" 28
+    STATE "Chase Random" 29
+    STATE "Chase Rainbow" 30
+    STATE "Chase Flash" 31
+    STATE "Chase Flash Rnd" 32
+    STATE "Rainbow Runner" 33
+    STATE "Colorful" 34
+    STATE "Traffic Light" 35
+    STATE "Sweep Random" 36
+    STATE "Chase 2" 37
+    STATE "Aurora" 38
+    STATE "Stream" 39
+    STATE "Scanner" 40
+    STATE "Lighthouse" 41
+    STATE "Fireworks" 42
+    STATE "Rain" 43
+    STATE "Tetrix" 44
+    STATE "Fire Flicker" 45
+    STATE "Gradient" 46
+    STATE "Loading" 47
+    STATE "Rolling Balls" 48
+    STATE "Fairy" 49
+    STATE "Two Dots" 50
+    STATE "Fairytwinkle" 51
+    STATE "Running Dual" 52
+    STATE "RSVD (53)" 53
+    STATE "Chase 3" 54
+    STATE "Tri Wipe" 55
+    STATE "Tri Fade" 56
+    STATE "Lightning" 57
+    STATE "ICU" 58
+    STATE "Multi Comet" 59
+    STATE "Scanner Dual" 60
+    STATE "Stream 2" 61
+    STATE "Oscillate" 62
+    STATE "Pride 2015" 63
+    STATE "Juggle" 64
+    STATE "Palette" 65
+    STATE "Fire 2012" 66
+    STATE "Colorwaves" 67
+    STATE "Bpm" 68
+    STATE "Fill Noise" 69
+    STATE "Noise 1" 70
+    STATE "Noise 2" 71
+    STATE "Noise 3" 72
+    STATE "Noise 4" 73
+    STATE "Colortwinkles" 74
+    STATE "Lake" 75
+    STATE "Meteor" 76
+    STATE "Meteor Smooth" 77
+    STATE "Railway" 78
+    STATE "Ripple" 79
+    STATE "Twinklefox" 80
+    STATE "Twinklecat" 81
+    STATE "Halloween Eyes" 82
+    STATE "Solid Pattern" 83
+    STATE "Solid Pattern Tri" 84
+    STATE "Spots" 85
+    STATE "Spots Fade" 86
+    STATE "Glitter" 87
+    STATE "Candle" 88
+    STATE "Fireworks Starburst" 89
+    STATE "Fireworks 1D" 90
+    STATE "Bouncing Balls" 91
+    STATE "Sinelon" 92
+    STATE "Sinelon Dual" 93
+    STATE "Sinelon Rainbow" 94
+    STATE "Popcorn" 95
+    STATE "Drip" 96
+    STATE "Plasma" 97
+    STATE "Percent" 98
+    STATE "Ripple Rainbow" 99
+    STATE "Heartbeat" 100
+    STATE "Pacifica" 101
+    STATE "Candle Multi" 102
+    STATE "Solid Glitter" 103
+    STATE "Sunrise" 104
+    STATE "Phased" 105
+    STATE "Twinkleup" 106
+    STATE "Noise Pal" 107
+    STATE "Sine" 108
+    STATE "Phased Noise" 109
+    STATE "Flow" 110
+    STATE "Chunchun" 111
+    STATE "Dancing Shadows" 112
+    STATE "Washing Machine" 113
+    STATE "RSVD (114)" 114
+    STATE "Blends" 115
+    STATE "TV Simulator" 116
+    STATE "Dynamic Smooth" 117
+    STATE "Spaceships" 118
+    STATE "Crazy Bees" 119
+    STATE "Ghost Rider" 120
+    STATE "Blobs" 121
+    STATE "Scrolling Text" 122
+    STATE "Drift Rose" 123
+    STATE "Distortion Waves" 124
+    STATE "Soap" 125
+    STATE "Octopus" 126
+    STATE "Waving Cell" 127
+    STATE "Pixels" 128
+    STATE "Pixelwave" 129
+    STATE "Juggles" 130
+    STATE "Matripix" 131
+    STATE "Gravimeter" 132
+    STATE "Plasmoid" 133
+    STATE "Puddles" 134
+    STATE "Midnoise" 135
+    STATE "Noisemeter" 136
+    STATE "Freqwave" 137
+    STATE "Freqmatrix" 138
+    STATE "GEQ" 139
+    STATE "Waterfall" 140
+    STATE "Freqpixels" 141
+    STATE "RSVD (142)" 142
+    STATE "Noisefire" 143
+    STATE "Puddlepeak" 144
+    STATE "Noisemove" 145
+    STATE "Noise2D" 146
+    STATE "Perlin Move" 147
+    STATE "Ripple Peak" 148
+    STATE "Firenoise" 149
+    STATE "Squared Swirl" 150
+    STATE "RSVD (151)" 151
+    STATE "DNA" 152
+    STATE "Matrix" 153
+    STATE "Metaballs" 154
+    STATE "Freqmap" 155
+    STATE "Gravcenter" 156
+    STATE "Gravcentric" 157
+    STATE "Gravfreq" 158
+    STATE "DJ Light" 159
+    STATE "Funky Plank" 160
+    STATE "RSVD (161)" 161
+    STATE "Pulser" 162
+    STATE "Blurz" 163
+    STATE "Drift" 164
+    STATE "Waverly" 165
+    STATE "Sun Radiation" 166
+    STATE "Colored Bursts" 167
+    STATE "Julia" 168
+    STATE "RSVD (169)" 169
+    STATE "RSVD (170)" 170
+    STATE "RSVD (171)" 171
+    STATE "Game Of Life" 172
+    STATE "Tartan" 173
+    STATE "Polar Lights" 174
+    STATE "Swirl" 175
+    STATE "Lissajous" 176
+    STATE "Frizzles" 177
+    STATE "Plasma Ball" 178
+    STATE "Flow Stripe" 179
+    STATE "Hiphotic" 180
+    STATE "Sindots" 181
+    STATE "DNA Spiral" 182
+    STATE "Black Hole" 183
+    STATE "Wavesins" 184
+    STATE "Rocktaves" 185
+    STATE "Akemi" 186
+  APPEND_PARAMETER SPEED     8 UINT 0 255 128 "Effect speed"
+    KEY $.seg[0].sx
+  APPEND_PARAMETER INTENSITY 8 UINT 0 255 128 "Effect intensity"
+    KEY $.seg[0].ix
+
+COMMAND WLED PALETTE BIG_ENDIAN "Set the color palette of the main segment"
+  ACCESSOR HttpAccessor JsonAccessor
+  TEMPLATE '{"seg": [{"id": 0, "pal": 0}]}'
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/json/state"
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "POST"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "STATE"
+  APPEND_PARAMETER PALETTE 16 UINT 0 255 0 "Palette"
+    KEY $.seg[0].pal
+    STATE "Default" 0
+    STATE "* Random Cycle" 1
+    STATE "* Color 1" 2
+    STATE "* Colors 1&2" 3
+    STATE "* Color Gradient" 4
+    STATE "* Colors Only" 5
+    STATE "Party" 6
+    STATE "Cloud" 7
+    STATE "Lava" 8
+    STATE "Ocean" 9
+    STATE "Forest" 10
+    STATE "Rainbow" 11
+    STATE "Rainbow Bands" 12
+    STATE "Sunset" 13
+    STATE "Rivendell" 14
+    STATE "Breeze" 15
+    STATE "Red & Blue" 16
+    STATE "Yellowout" 17
+    STATE "Analogous" 18
+    STATE "Splash" 19
+    STATE "Pastel" 20
+    STATE "Sunset 2" 21
+    STATE "Beach" 22
+    STATE "Vintage" 23
+    STATE "Departure" 24
+    STATE "Landscape" 25
+    STATE "Beech" 26
+    STATE "Sherbet" 27
+    STATE "Hult" 28
+    STATE "Hult 64" 29
+    STATE "Drywet" 30
+    STATE "Jul" 31
+    STATE "Grintage" 32
+    STATE "Rewhi" 33
+    STATE "Tertiary" 34
+    STATE "Fire" 35
+    STATE "Icefire" 36
+    STATE "Cyane" 37
+    STATE "Light Pink" 38
+    STATE "Autumn" 39
+    STATE "Magenta" 40
+    STATE "Magred" 41
+    STATE "Yelmag" 42
+    STATE "Yelblu" 43
+    STATE "Orange & Teal" 44
+    STATE "Tiamat" 45
+    STATE "April Night" 46
+    STATE "Orangery" 47
+    STATE "C9" 48
+    STATE "Sakura" 49
+    STATE "Aurora" 50
+    STATE "Atlantica" 51
+    STATE "C9 2" 52
+    STATE "C9 New" 53
+    STATE "Temperature" 54
+    STATE "Aurora 2" 55
+    STATE "Retro Clown" 56
+    STATE "Candy" 57
+    STATE "Toxy Reaf" 58
+    STATE "Fairy Reaf" 59
+    STATE "Semi Blue" 60
+    STATE "Pink Candy" 61
+    STATE "Red Reaf" 62
+    STATE "Aqua Flash" 63
+    STATE "Yelblu Hot" 64
+    STATE "Lite Light" 65
+    STATE "Red Flash" 66
+    STATE "Blink Red" 67
+    STATE "Red Shift" 68
+    STATE "Red Tide" 69
+    STATE "Candy2" 70
+
+COMMAND WLED PRESET BIG_ENDIAN "Load a saved preset by id"
+  ACCESSOR HttpAccessor JsonAccessor
+  TEMPLATE '{"ps": 1}'
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/json/state"
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "POST"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "STATE"
+  APPEND_PARAMETER PRESET 16 UINT 1 250 1 "Preset id to load"
+    KEY $.ps
+
+COMMAND WLED GET_STATE BIG_ENDIAN "Request the current device state (populates STATE telemetry)"
+  ACCESSOR HttpAccessor JsonAccessor
+  TEMPLATE '{}'
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/json/state"
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "GET"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "STATE"
+
+COMMAND WLED GET_INFO BIG_ENDIAN "Request device info (populates INFO telemetry)"
+  ACCESSOR HttpAccessor JsonAccessor
+  TEMPLATE '{}'
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/json/info"
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "GET"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "INFO"

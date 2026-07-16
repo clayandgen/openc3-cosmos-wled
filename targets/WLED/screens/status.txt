@@ -1,0 +1,66 @@
+SCREEN AUTO AUTO 1.0
+
+TITLE "WLED Control"
+
+HORIZONTAL
+  VERTICALBOX "Device"
+    LABELVALUE WLED INFO NAME
+    LABELVALUE WLED INFO VERSION
+    LABELVALUE WLED INFO ARCH
+    LABELVALUE WLED INFO LED_COUNT
+    LABELVALUE WLED INFO FPS
+    LABELVALUE WLED INFO SIGNAL
+    LABELVALUE WLED INFO UPTIME
+    LABELVALUE WLED INFO HTTP_STATUS
+  END
+
+  VERTICALBOX "State"
+    LABELVALUE WLED STATE POWER
+    LABELVALUE WLED STATE BRIGHTNESS
+    LABELVALUE WLED STATE RED
+    LABELVALUE WLED STATE GREEN
+    LABELVALUE WLED STATE BLUE
+    LABELVALUE WLED STATE FX
+    LABELVALUE WLED STATE SPEED
+    LABELVALUE WLED STATE PALETTE
+  END
+END
+
+VERTICALBOX "Power"
+  HORIZONTAL
+    BUTTON 'On'     'api.cmd("WLED POWER with STATE ON")'
+    BUTTON 'Off'    'api.cmd("WLED POWER with STATE OFF")'
+    BUTTON 'Toggle' 'api.cmd("WLED TOGGLE")'
+  END
+END
+
+VERTICALBOX "Brightness"
+  HORIZONTAL
+    NAMED_WIDGET brightness TEXTFIELD 6 "128"
+    BUTTON 'Set Brightness' 'api.cmd("WLED BRIGHTNESS with BRIGHTNESS " + screen.getNamedWidget("brightness").text())'
+  END
+END
+
+VERTICALBOX "Color"
+  HORIZONTAL
+    LABEL "R"
+    NAMED_WIDGET red TEXTFIELD 5 "255"
+    LABEL "G"
+    NAMED_WIDGET green TEXTFIELD 5 "160"
+    LABEL "B"
+    NAMED_WIDGET blue TEXTFIELD 5 "0"
+    BUTTON 'Set Color' 'api.cmd("WLED COLOR with RED " + screen.getNamedWidget("red").text() + ", GREEN " + screen.getNamedWidget("green").text() + ", BLUE " + screen.getNamedWidget("blue").text())'
+  END
+END
+
+VERTICALBOX "Effect"
+  HORIZONTAL
+    LABEL "FX"
+    NAMED_WIDGET fx TEXTFIELD 5 "0"
+    LABEL "Speed"
+    NAMED_WIDGET speed TEXTFIELD 5 "128"
+    LABEL "Intensity"
+    NAMED_WIDGET intensity TEXTFIELD 5 "128"
+    BUTTON 'Set Effect' 'api.cmd("WLED EFFECT with FX " + screen.getNamedWidget("fx").text() + ", SPEED " + screen.getNamedWidget("speed").text() + ", INTENSITY " + screen.getNamedWidget("intensity").text())'
+  END
+END
